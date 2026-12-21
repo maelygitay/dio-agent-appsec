@@ -1,0 +1,33 @@
+
+import sqlite3
+
+conn = sqlite3.connect(":memory:")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE users (
+    username TEXT,
+    password TEXT
+)
+""")
+
+cursor.execute(
+    "INSERT INTO users VALUES (?, ?)",
+    ("admin", "123456")
+)
+
+username = input("Usuário: ")
+password = input("Senha: ")
+
+# Consulta segura com parâmetros
+cursor.execute(
+    "SELECT * FROM users WHERE username = ? AND password = ?",
+    (username, password)
+)
+
+if cursor.fetchone():
+    print("Login realizado!")
+else:
+    print("Usuário ou senha inválidos.")
+
+conn.close()
